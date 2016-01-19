@@ -1,5 +1,3 @@
-There are X bits to this:
-
 ### Atlas representation
 
 At the moment, the extent of an atlas is represented by `west`, `south`, `east` and `north` members in the `Atlas` model.  This works fine for non-rotated atlases, but it's not that helpful for rotated atlases.  As an alternative, I'd suggest the representation in the following diagram:
