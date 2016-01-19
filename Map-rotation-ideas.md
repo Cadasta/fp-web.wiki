@@ -19,7 +19,7 @@ The existing `west`, `south`, `east` and `north` values are then repurposed to r
 
 There are two aspects to this: the control or controls used to rotate atlases, and the way that rotation of atlases interacts with the display of the page composer grid overlay.
 
-The first thing to consider is what constraints we're imposing on the grid display.  In Lindsey's "locked" mode, the whole of the page composer grid is always visible; in the "unlocked" mode, the grid may only be partially visible.
+The first thing to consider is what constraints we're imposing on the grid display.  In Lindsey's "locked" mode, the whole of the page composer grid is always visible; in the "unlocked" mode, the grid may only be partially visible.  *It turns out that I have the description of these modes wrong &ndash; the rest of the ideas here should be understood as being based on these theoretical "locked" and "unlocked" modes...*
 
 If we want to maintain the behaviour of the "locked" mode when we have atlas rotation, then we need to impose the constraint that the whole of the page composer grid remains visible as it's rotated.  Suppose that the page composer grid nearly fills the map viewport; we then rotate the atlas by 45&deg;.  It's likely that this will lead to the bounding box of the grid spilling out of the map viewport.  If we want to maintain the "all visible" constraint, we thus need to zoom the map viewport out to accommodate the rotated page composer grid.  We may also want to zoom the map viewport in if the page composer grid is rotated so its bounding box becomes smaller &ndash; perhaps we should maintain a fixed margin around the bounding box of the page composer grid when we're in "locked" mode? 
 
