@@ -19,11 +19,13 @@ The existing `west`, `south`, `east` and `north` values are then repurposed to r
 
 There are two aspects to this: the control or controls used to rotate atlases, and the way that rotation of atlases interacts with the display of the page composer grid overlay.
 
-The first thing to consider is what constraints we're imposing on the grid display.  In Lindsey's "locked" mode, the whole of the page composer grid is always visible; in the "unlocked" mode, the grid may only be partially visible.  
+The first thing to consider is what constraints we're imposing on the grid display.  In Lindsey's "locked" mode, the whole of the page composer grid is always visible; in the "unlocked" mode, the grid may only be partially visible.
 
 If we want to maintain the behaviour of the "locked" mode when we have atlas rotation, then we need to impose the constraint that the whole of the page composer grid remains visible as it's rotated.  Suppose that the page composer grid nearly fills the map viewport; we then rotate the atlas by 45&deg;.  It's likely that this will lead to the bounding box of the grid spilling out of the map viewport.  If we want to maintain the "all visible" constraint, we thus need to zoom the map viewport out to accommodate the rotated page composer grid.  We may also want to zoom the map viewport in if the page composer grid is rotated so its bounding box becomes smaller &ndash; perhaps we should maintain a fixed margin around the bounding box of the page composer grid when we're in "locked" mode? 
 
 In "unlocked" mode, there's no effective constraint on the view of the page composer grid, so we should be able to rotate without needing to zoom.
+
+A second and related constraint is that the "rotate" control should *only* rotate the page composer grid, it should *not* resize it.  In this context, the most natural conception of "size" is the size in map coordinates, not the size in screen coordinates, so it makes sense that the size of the page composer grid on the screen should be able to change as the map zooms.
 
 From these considerations I draw the following conclusions about the UI controls that we should use:
 
